@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eros Librería e Impresiones | Tienda Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="theme-color" content="#025E74">
+    <meta name="color-scheme" content="light dark">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logotipos/Logotipo_Eros3.png" alt="Eros Librería" class="logo">
+                <span class="logo-text">Eros Librería</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="#productos" class="nav-link">Productos</a></li>
+                <li class="nav-item"><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" onclick="toggleSearch()" aria-label="Buscar productos">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito de compras">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Barra de búsqueda -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="¿Qué estás buscando?" autocomplete="off" aria-label="Campo de búsqueda">
+            <button class="close-search" onclick="toggleSearch()" aria-label="Cerrar búsqueda">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Resultados de búsqueda"></div>
+    </div>
+
+    <!-- Carrito lateral -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button class="close-cart" onclick="toggleCart()" aria-label="Cerrar carrito">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+                <small>Explora nuestros productos y encuentra algo especial</small>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: $<span id="cartTotal">0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-whatsapp"></i>
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Diseñamos más que papelería, 
+                <span class="highlight">creamos emociones en papel</span>
+            </h1>
+            <p class="hero-subtitle">
+                Productos únicos, personalizados y hechos con amor para acompañar tu día a día. 
+                Cada diseño cuenta una historia especial.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('productos')">
+                    <i class="fas fa-shopping-bag"></i>
+                    Ver Productos
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('nosotros')">
+                    <i class="fas fa-heart"></i>
+                    Conoce más
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="imagenes prototipo/Logotipo_Eros3.png" alt="Productos únicos de Eros Librería" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <p style="text-align: center; margin-bottom: 3rem; color: var(--text-light); font-size: 1.1rem;">
+                Descubre nuestra colección de productos únicos, diseñados especialmente para ti
+            </p>
+            
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="planners">
+                    <i class="fas fa-calendar-alt"></i> Planners
+                </button>
+                <button class="filter-btn" data-filter="cuadernos">
+                    <i class="fas fa-book"></i> Cuadernos
+                </button>
+                <button class="filter-btn" data-filter="stickers">
+                    <i class="fas fa-star"></i> Stickers
+                </button>
+                <button class="filter-btn" data-filter="accesorios">
+                    <i class="fas fa-gift"></i> Accesorios
+                </button>
+            </div>
+
+            <!-- Grid de productos -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de producto -->
+    <div class="modal" id="productModal" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeProductModal()" aria-label="Cerrar modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="" loading="lazy">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <p id="modalDescription"></p>
+                    <div class="modal-price">
+                        <span id="modalPrice"></span>
+                    </div>
+                    <div class="quantity-selector">
+                        <label for="quantity">Cantidad:</label>
+                        <button onclick="changeQuantity(-1)" aria-label="Reducir cantidad">-</button>
+                        <span id="quantity" role="spinbutton" aria-live="polite">1</span>
+                        <button onclick="changeQuantity(1)" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+                        <i class="fas fa-cart-plus"></i>
+                        Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Nosotros</h2>
+                    
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <h3><i class="fas fa-heart"></i> Nuestra Misión</h3>
+                            <p>Diseñamos más que papelería, creamos emociones en papel. Nuestra misión es acompañar la vida de las personas a través de productos únicos, personalizados y hechos con amor. Cada cuaderno, planner, agenda o sticker que nace en nuestro taller busca ser un reflejo de quien lo elige: su historia, sus sueños, su estilo.</p>
+                        </div>
+                        
+                        <div class="vision">
+                            <h3><i class="fas fa-eye"></i> Nuestra Visión</h3>
+                            <p>Queremos ser una marca que inspire, organice y emocione. Nos proyectamos como un referente de papelería personalizada en Chile y más allá, reconocida por la calidad de nuestros productos y la calidez con la que nos relacionamos con cada cliente.</p>
+                        </div>
+                        
+                        <div class="values">
+                            <h3><i class="fas fa-star"></i> Nuestros Valores</h3>
+                            <ul>
+                                <li><strong>Creatividad:</strong> Cada diseño es único y especial</li>
+                                <li><strong>Calidad:</strong> Materiales premium en cada producto</li>
+                                <li><strong>Personalización:</strong> Adaptamos cada pedido a tu estilo</li>
+                                <li><strong>Cercanía:</strong> Tratamos a cada cliente como familia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="logotipos/Logotipo_Eros2.png" alt="Equipo de Eros Librería trabajando" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contact-section">
+    <div class="container">
+        <h2 class="section-title">Contáctanos</h2>
+        <p style="text-align: center; margin-bottom: 3rem; color: var(--color-text-secondary); font-size: var(--font-size-lg);">
+            ¿Tienes dudas o quieres hacer un pedido personalizado? ¡Estamos aquí para ayudarte!
+        </p>
+        
+        <div class="contact-content">
+            <!-- Información de contacto -->
+            <div class="contact-info">
+                |
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="contact-item-content">
+                        <h4>WhatsApp</h4>
+                        <p>+56982686098</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div class="contact-item-content">
+                        <h4>Instagram</h4>
+                        <p>@eroslibreriaeimpresiones</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="contact-item-content">
+                        <h4>Ubicación</h4>
+                        <p>Santiago, Chile</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formulario de contacto -->
+            <form class="contact-form" onsubmit="handleContactForm(event)">
+                <h3><i class="fas fa-envelope"></i> Envíanos un mensaje</h3>
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Tu nombre</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        class="form-control"
+                        placeholder="¿Cómo te llamas?" 
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Tu email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-control"
+                        placeholder="tu@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Tu mensaje</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        class="form-control"
+                        placeholder="Cuéntanos en qué podemos ayudarte... ¿Buscas algo específico? ¿Quieres hacer un pedido personalizado?" 
+                        rows="6" 
+                        required
+                        maxlength="500"
+                    ></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Enviar Mensaje</span>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Sección adicional de información -->
+        <div style="margin-top: 4rem; text-align: center; padding: 2rem; background: var(--color-surface); border-radius: var(--radius-lg); border: 1px solid var(--color-card-border);">
+            <h3 style="color: var(--color-primary); margin-bottom: 1rem; font-size: var(--font-size-xl);">
+                <i class="fas fa-clock"></i> Horarios de atención
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <strong style="color: var(--color-text);">Lunes a Viernes</strong>
+                    <br>
+                    <span style="color: var(--color-text-secondary);">9:00 - 18:00</span>
+                </div>
+                <div>
+                    <strong style="color: var(--color-text);">Sábados</strong>
+                    <br>
+                    <span style="color: var(--color-text-secondary);">10:00 - 16:00</span>
+                </div>
+                <div>
+                    <strong style="color: var(--color-text);">Domingos</strong>
+                    <br>
+                    <span style="color: var(--color-text-secondary);">Cerrado</span>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                <i class="fas fa-info-circle"></i>
+                Respondemos todos los mensajes dentro de 24 horas
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Eros Librería</h4>
+                    <p>Creamos emociones en papel con productos únicos y personalizados que acompañan tus momentos especiales.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Síguenos en Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Síguenos en Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Contáctanos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Síguenos en TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#productos">Planners</a></li>
+                        <li><a href="#productos">Cuadernos</a></li>
+                        <li><a href="#productos">Stickers</a></li>
+                        <li><a href="#productos">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Envíos y Devoluciones</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Eros Librería e Impresiones. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
